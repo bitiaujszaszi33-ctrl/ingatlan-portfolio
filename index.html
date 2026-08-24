@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrimeHome Ingatlaniroda | Eladó és kiadó ingatlanok</title>
+
+    <meta name="description"
+          content="Modern ingatlaniroda eladó és kiadó lakásokkal, családi házakkal, irodákkal és egyéb ingatlanokkal.">
+
+    <meta name="keywords"
+          content="ingatlan, lakás, ház, eladó lakás, kiadó lakás, ingatlaniroda">
+
+    <style>
+        /* =========================================================
+           ALAPOK
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #172033;
+            --primary-light: #26344f;
+            --accent: #c49a5a;
+            --accent-dark: #a67e42;
+            --background: #f5f6f8;
+            --white: #ffffff;
+            --text: #18202f;
+            --muted: #697386;
+            --border: #e2e6ec;
+            --success: #23865b;
+            --danger: #c94b4b;
+            --shadow: 0 12px 35px rgba(16, 24, 40, 0.08);
+            --radius: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #475467;
+            transition: .2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-dark);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            transition: .2s;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent-dark);
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        /* =========================================================
+           BUTTONS
+        ========================================================= */
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-weight: 700;
+            transition: .2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 620px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    rgba(12,18,31,.68),
+                    rgba(12,18,31,.68)
+                ),
+                url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2000&q=85")
+                center / cover;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 750px;
+            padding: 90px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 50px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.02;
+            letter-spacing: -3px;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255,255,255,.84);
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        /* =========================================================
+           SEARCH BOX
+        ========================================================= */
+
+        .search-wrapper {
+            margin-top: -75px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .search-tab {
+            border: none;
+            background: #f1f3f6;
+            color: #667085;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .search-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--accent);
+        }
+
+        .search-button {
+            height: 48px;
+            align-self: end;
+        }
+
+        /* =========================================================
+           SECTIONS
+        ========================================================= */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            max-width: 550px;
+        }
+
+        /* =========================================================
+           PROPERTY CARDS
+        ========================================================= */
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: .25s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .property-image {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.04);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 7px 11px;
+            background: white;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .favorite {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            font-size: 20px;
+            transition: .2s;
+        }
+
+        .favorite.active {
+            color: #d94b62;
+        }
+
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-type {
+            color: var(--accent-dark);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .property-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 5px 0;
+        }
+
+        .property-location {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .property-price {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .property-details {
+            display: flex;
+            gap: 15px;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            color: #667085;
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           FEATURES
+        ========================================================= */
+
+        .features {
+            background: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #f5efe5;
+            color: var(--accent-dark);
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .feature h3 {
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           ABOUT
+        ========================================================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 550px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-content h2 {
+            font-size: 45px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .stat {
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat strong {
+            font-size: 28px;
+            display: block;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           CONTACT
+        ========================================================= */
+
+        .contact {
+            background: var(--primary);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact h2 {
+            font-size: 44px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            color: rgba(255,255,255,.7);
+            margin-bottom: 25px;
+        }
+
+        .contact-form {
+            background: white;
+            color: var(--text);
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .contact-form textarea {
+            min-height: 130px;
+            resize: vertical;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            width: 100%;
+        }
+
+        .contact-form .field {
+            margin-bottom: 15px;
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            background: #0d1422;
+            color: white;
+            padding: 50px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: rgba(255,255,255,.6);
+            font-size: 14px;
+        }
+
+        footer a {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.1);
+            margin-top: 35px;
+            padding-top: 20px;
+            color: rgba(255,255,255,.45);
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           MODAL
+        ========================================================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.65);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            width: min(950px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            z-index: 5;
+            font-size: 20px;
+        }
+
+        .gallery-main {
+            height: 450px;
+        }
+
+        .gallery-main img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            padding: 10px;
+        }
+
+        .gallery-thumb {
+            height: 70px;
+            cursor: pointer;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .gallery-thumb img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            padding: 30px;
+        }
+
+        .modal-info h2 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 5000;
+            background: var(--primary);
+            color: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: .3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* =========================================================
+           ADMIN
+        ========================================================= */
+
+        .admin-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            .search-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .search-button {
+                width: 100%;
+            }
+
+            .property-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+
+            .container {
+                width: min(100% - 24px, 600px);
+            }
+
+            nav {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: grid;
+            }
+
+            .hero {
+                min-height: 650px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .search-wrapper {
+                margin-top: -50px;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about-image {
+                height: 350px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .section-header {
+                display: block;
+            }
+
+            .section-header p {
+                margin-top: 12px;
+            }
+
+            .gallery-main {
+                height: 280px;
+            }
+
+            .gallery-thumbs {
+                grid-template-columns: repeat(4,1fr);
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .navbar {
+                min-height: 65px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .nav-actions .btn {
+                display: none;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero-content {
+                padding-top: 50px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .search-box {
+                padding: 18px;
+            }
+
+            .search-tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            PRIME<span>HOME</span>
+        </a>
+
+        <nav>
+            <a href="#home">Főoldal</a>
+            <a href="#ingatlanok">Ingatlanok</a>
+            <a href="#rolunk">Rólunk</a>
+            <a href="#kapcsolat">Kapcsolat</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="icon-btn" onclick="showFavorites()" title="Kedvencek">
+                ♡
+            </button>
+
+            <button class="btn btn-primary" onclick="scrollToContact()">
+                Kapcsolat
+            </button>
+
+            <button class="icon-btn mobile-menu" onclick="toggleMobileMenu()">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                Prémium ingatlanközvetítés
+            </span>
+
+            <h1>
+                Találd meg<br>
+                a következő otthonod.
+            </h1>
+
+            <p>
+                Eladó és kiadó lakások, családi házak,
+                üzleti ingatlanok és telkek egy helyen.
+            </p>
+
+            <a href="#ingatlanok" class="btn btn-accent">
+                Ingatlanok megtekintése →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SEARCH
+========================================================= -->
+
+<div class="container search-wrapper">
+
+    <div class="search-box">
+
+        <div class="search-tabs">
+
+            <button
+                class="search-tab active"
+                data-mode="elado"
+                onclick="changeMode('elado')">
+                Eladó
+            </button>
+
+            <button
+                class="search-tab"
+                data-mode="kiado"
+                onclick="changeMode('kiado')">
+                Kiadó
+            </button>
+
+        </div>
+
+
+        <div class="search-grid">
+
+            <div class="field">
+
+                <label>Hol keresel?</label>
+
+                <input
+                    type="text"
+                    id="searchLocation"
+                    placeholder="Város vagy kerület">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Ingatlan típusa</label>
+
+                <select id="searchType">
+
+                    <option value="">Összes típus</option>
+                    <option value="lakás">Lakás</option>
+                    <option value="családi ház">Családi ház</option>
+                    <option value="sorház">Sorház</option>
+                    <option value="ikerház">Ikerház</option>
+                    <option value="házrész">Házrész</option>
+                    <option value="telek">Telek</option>
+                    <option value="dűlő">Dűlő</option>
+                    <option value="garázs">Garázs</option>
+                    <option value="parkoló">Parkoló</option>
+                    <option value="iroda">Iroda</option>
+                    <option value="üzlethelyiség">Üzlethelyiség</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Minimum ár</label>
+
+                <input
+                    type="number"
+                    id="minPrice"
+                    placeholder="Ft">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Maximum ár</label>
+
+                <input
+                    type="number"
+                    id="maxPrice"
+                    placeholder="Ft">
+
+            </div>
+
+
+            <button
+                class="btn btn-primary search-button"
+                onclick="searchProperties()">
+
+                Keresés
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     INGATLANOK
+========================================================= -->
+
+<section id="ingatlanok">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div>
+                <span class="property-type">
+                    Kiemelt kínálat
+                </span>
+
+                <h2>
+                    Legújabb ingatlanaink
+                </h2>
+            </div>
+
+            <p>
+                Válogass aktuális kínálatunkból,
+                és találd meg az igényeidhez leginkább
+                megfelelő ingatlant.
+            </p>
+
+        </div>
+
+
+        <div
+            class="property-grid"
+            id="propertyGrid">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FEATURES
+========================================================= -->
+
+<section class="features">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div>
+                <span class="property-type">
+                    Miért PrimeHome?
+                </span>
+
+                <h2>
+                    Több mint egy ingatlaniroda.
+                </h2>
+            </div>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🏠
+                </div>
+
+                <h3>
+                    Minőségi kínálat
+                </h3>
+
+                <p>
+                    Gondosan válogatott és ellenőrzött
+                    ingatlanok széles választéka.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🔍
+                </div>
+
+                <h3>
+                    Személyre szabott keresés
+                </h3>
+
+                <p>
+                    A kereső segítségével gyorsan megtalálod
+                    az elképzeléseidhez illő ingatlant.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🤝
+                </div>
+
+                <h3>
+                    Szakértői segítség
+                </h3>
+
+                <p>
+                    Tapasztalt tanácsadóink végigkísérnek
+                    a vásárlás vagy bérlés során.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Mobilbarát
+                </h3>
+
+                <p>
+                    Az oldal minden képernyőméreten
+                    kényelmesen használható.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     RÓLUNK
+========================================================= -->
+
+<section id="rolunk">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern családi ház">
+
+        </div>
+
+
+        <div class="about-content">
+
+            <span class="property-type">
+                Rólunk
+            </span>
+
+            <h2>
+                Otthonokat találunk,
+                nem csak ingatlanokat.
+            </h2>
+
+            <p>
+                A PrimeHome célja, hogy az ingatlankeresés
+                egyszerűbb, átláthatóbb és modernebb legyen.
+            </p>
+
+            <p>
+                Legyen szó első lakásról, családi házról,
+                befektetésről vagy üzleti ingatlanról,
+                segítünk megtalálni a megfelelő megoldást.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>30+</strong>
+                    <span>aktuális ingatlan</span>
+                </div>
+
+                <div class="stat">
+                    <strong>10+</strong>
+                    <span>év tapasztalat</span>
+                </div>
+
+                <div class="stat">
+                    <strong>500+</strong>
+                    <span>elégedett ügyfél</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     KAPCSOLAT
+========================================================= -->
+
+<section class="contact" id="kapcsolat">
+
+    <div class="container contact-grid">
+
+        <div>
+
+            <span class="property-type">
+                Kapcsolat
+            </span>
+
+            <h2>
+                Beszéljünk az
+                elképzeléseidről.
+            </h2>
+
+            <p>
+                Ha nem találtad meg a megfelelő ingatlant,
+                írj nekünk. Segítünk személyre szabott
+                ajánlatokat keresni.
+            </p>
+
+            <p>
+                📞 +36 30 123 4567
+            </p>
+
+            <p>
+                ✉️ info@primehome.hu
+            </p>
+
+        </div>
+
+
+        <form
+            class="contact-form"
+            onsubmit="sendContact(event)">
+
+            <div class="field">
+
+                <label>Neved</label>
+
+                <input
+                    type="text"
+                    id="contactName"
+                    placeholder="Teljes név"
+                    required>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>E-mail</label>
+
+                <input
+                    type="email"
+                    id="contactEmail"
+                    placeholder="email@example.com"
+                    required>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>Üzenet</label>
+
+                <textarea
+                    id="contactMessage"
+                    placeholder="Miben segíthetünk?"
+                    required></textarea>
+
+            </div>
+
+
+            <button class="btn btn-primary">
+                Üzenet küldése
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <div class="logo">
+                    PRIME<span>HOME</span>
+                </div>
+
+                <p style="margin-top:15px;">
+                    Modern ingatlanközvetítés
+                    új szemlélettel.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Oldalak</h3>
+
+                <a href="#home">Főoldal</a>
+                <a href="#ingatlanok">Ingatlanok</a>
+                <a href="#rolunk">Rólunk</a>
+                <a href="#kapcsolat">Kapcsolat</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>Ingatlanok</h3>
+
+                <a href="#ingatlanok">Eladó lakások</a>
+                <a href="#ingatlanok">Kiadó lakások</a>
+                <a href="#ingatlanok">Családi házak</a>
+                <a href="#ingatlanok">Irodák</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>Információ</h3>
+
+                <a href="#">Adatkezelés</a>
+                <a href="#">ÁSZF</a>
+                <a href="#">Impresszum</a>
+                <a href="#">Cookie-k</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 PrimeHome Ingatlaniroda.
+            Minden jog fenntartva.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="propertyModal"
+    onclick="closeModalOutside(event)">
+
+    <div class="modal-content">
+
+        <button
+            class="modal-close"
+            onclick="closeModal()">
+            ✕
+        </button>
+
+        <div class="gallery-main">
+
+            <img
+                id="modalMainImage"
+                src=""
+                alt="Ingatlan">
+
+        </div>
+
+
+        <div
+            class="gallery-thumbs"
+            id="galleryThumbs">
+        </div>
+
+
+        <div class="modal-info">
+
+            <span
+                class="property-type"
+                id="modalType">
+            </span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p
+                class="property-location"
+                id="modalLocation">
+            </p>
+
+            <div
+                class="property-price"
+                id="modalPrice">
+            </div>
+
+            <div
+                class="property-details"
+                id="modalDetails">
+            </div>
+
+            <br>
+
+            <p id="modalDescription"></p>
+
+            <br>
+
+            <button
+                class="btn btn-primary"
+                onclick="scrollToContact(); closeModal();">
+
+                Érdekel az ingatlan
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<script>
+
+    /* =========================================================
+       INGATLAN ADATOK
+    ========================================================= */
+
+    const properties = [
+
+        {
+            id: 1,
+            title: "Modern belvárosi lakás",
+            type: "lakás",
+            mode: "elado",
+            location: "Budapest XIII. kerület",
+            price: 89900000,
+            area: 72,
+            rooms: 3,
+            year: 2021,
+            description:
+                "Világos, modern, kiváló elhelyezkedésű lakás nagy erkéllyel.",
+            images: [
+                "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 2,
+            title: "Családi ház panorámás kilátással",
+            type: "családi ház",
+            mode: "elado",
+            location: "Budapest II. kerület",
+            price: 189000000,
+            area: 185,
+            rooms: 6,
+            year: 2018,
+            description:
+                "Elegáns családi ház kerttel és gyönyörű panorámával.",
+            images: [
+                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 3,
+            title: "Prémium penthouse",
+            type: "lakás",
+            mode: "kiado",
+            location: "Budapest VI. kerület",
+            price: 690000,
+            area: 96,
+            rooms: 3,
+            year: 2023,
+            description:
+                "Prémium penthouse hatalmas terasszal és modern belső terekkel.",
+            images: [
+                "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 4,
+            title: "Elegáns ikerház",
+            type: "ikerház",
+            mode: "elado",
+            location: "Érd",
+            price: 119000000,
+            area: 145,
+            rooms: 5,
+            year: 2020,
+            description:
+                "Csendes környezetben található, modern kialakítású ikerház.",
+            images: [
+                "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 5,
+            title: "Új építésű sorházi lakás",
+            type: "sorház",
+            mode: "elado",
+            location: "Szentendre",
+            price: 99000000,
+            area: 118,
+            rooms: 4,
+            year: 2024,
+            description:
+                "Új építésű, energiatakarékos sorházi ingatlan.",
+            images: [
+                "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 6,
+            title: "Modern üzleti iroda",
+            type: "iroda",
+            mode: "kiado",
+            location: "Budapest XI. kerület",
+            price: 450000,
+            area: 110,
+            rooms: 4,
+            year: 2022,
+            description:
+                "Modern iroda kiváló közlekedéssel, tárgyalóval és parkolási lehetőséggel.",
+            images: [
+                "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 7,
+            title: "Kertvárosi családi ház",
+            type: "családi ház",
+            mode: "elado",
+            location: "Budapest XVI. kerület",
+            price: 135000000,
+            area: 170,
+            rooms: 5,
+            year: 2016,
+            description:
+                "Nagy kerttel rendelkező családi ház nyugodt környéken.",
+            images: [
+                "https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 8,
+            title: "Belvárosi garzon",
+            type: "lakás",
+            mode: "kiado",
+            location: "Budapest VII. kerület",
+            price: 240000,
+            area: 38,
+            rooms: 1,
+            year: 2019,
+            description:
+                "Kompakt, modern garzonlakás a belváros szívében.",
+            images: [
+                "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 9,
+            title: "Dunaparti lakás",
+            type: "lakás",
+            mode: "elado",
+            location: "Budapest XIII. kerület",
+            price: 109000000,
+            area: 82,
+            rooms: 3,
+            year: 2020,
+            description:
+                "Modern lakás gyönyörű dunai kilátással.",
+            images: [
+                "https://images.unsplash.com/photo-1600566753051-f0b89df2dd90?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600607688960-e095ff83135c?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 10,
+            title: "Nagy telkes családi ház",
+            type: "családi ház",
+            mode: "elado",
+            location: "Budaörs",
+            price: 169000000,
+            area: 210,
+            rooms: 6,
+            year: 2015,
+            description:
+                "Nagy telekkel és garázzsal rendelkező családi ház.",
+            images: [
+                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+                "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 11,
+            title: "Modern lakás erkéllyel",
+            type: "lakás",
+            mode: "elado",
+            location: "Budapest IX. kerület",
+            price: 74900000,
+            area: 65,
+            rooms: 2,
+            year: 2021,
+            description:
+                "Napfényes lakás kiváló infrastruktúrával.",
+            images: [
+                "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 12,
+            title: "Kiadó modern családi ház",
+            type: "családi ház",
+            mode: "kiado",
+            location: "Dunakeszi",
+            price: 550000,
+            area: 150,
+            rooms: 5,
+            year: 2020,
+            description:
+                "Tágas, modern családi ház kerttel.",
+            images: [
+                "https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 13,
+            title: "Építési telek",
+            type: "telek",
+            mode: "elado",
+            location: "Piliscsaba",
+            price: 49000000,
+            area: 850,
+            rooms: 0,
+            year: 0,
+            description:
+                "Csendes környéken található építési telek.",
+            images: [
+                "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 14,
+            title: "Kiadó prémium iroda",
+            type: "iroda",
+            mode: "kiado",
+            location: "Budapest V. kerület",
+            price: 790000,
+            area: 135,
+            rooms: 5,
+            year: 2021,
+            description:
+                "Elegáns irodaterület a belvárosban.",
+            images: [
+                "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 15,
+            title: "Csendes házrész",
+            type: "házrész",
+            mode: "elado",
+            location: "Budapest XVIII. kerület",
+            price: 69000000,
+            area: 92,
+            rooms: 3,
+            year: 2012,
+            description:
+                "Kellemes kertvárosi házrész saját kerttel.",
+            images: [
+                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 16,
+            title: "Prémium lakás",
+            type: "lakás",
+            mode: "elado",
+            location: "Budapest XII. kerület",
+            price: 125000000,
+            area: 90,
+            rooms: 3,
+            year: 2022,
+            description:
+                "Prémium kategóriás lakás modern belsővel.",
+            images: [
+                "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 17,
+            title: "Új építésű ikerház",
+            type: "ikerház",
+            mode: "elado",
+            location: "Törökbálint",
+            price: 129000000,
+            area: 140,
+            rooms: 5,
+            year: 2025,
+            description:
+                "Új építésű, energiatakarékos ikerház.",
+            images: [
+                "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 18,
+            title: "Kiadó belvárosi lakás",
+            type: "lakás",
+            mode: "kiado",
+            location: "Budapest VI. kerület",
+            price: 330000,
+            area: 55,
+            rooms: 2,
+            year: 2018,
+            description:
+                "Elegáns, bútorozott belvárosi lakás.",
+            images: [
+                "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 19,
+            title: "Nagy családi otthon",
+            type: "családi ház",
+            mode: "elado",
+            location: "Veresegyház",
+            price: 114000000,
+            area: 180,
+            rooms: 6,
+            year: 2017,
+            description:
+                "Tágas családi otthon nagy kerttel.",
+            images: [
+                "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 20,
+            title: "Modern sorházi otthon",
+            type: "sorház",
+            mode: "elado",
+            location: "Budakalász",
+            price: 105000000,
+            area: 125,
+            rooms: 4,
+            year: 2021,
+            description:
+                "Modern sorházi otthon saját kerttel.",
+            images: [
+                "https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 21,
+            title: "Kiadó üzlethelyiség",
+            type: "üzlethelyiség",
+            mode: "kiado",
+            location: "Budapest VIII. kerület",
+            price: 390000,
+            area: 80,
+            rooms: 2,
+            year: 2019,
+            description:
+                "Forgalmas helyen található üzlethelyiség.",
+            images: [
+                "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 22,
+            title: "Budai panorámás lakás",
+            type: "lakás",
+            mode: "elado",
+            location: "Budapest XI. kerület",
+            price: 99000000,
+            area: 78,
+            rooms: 3,
+            year: 2020,
+            description:
+                "Panorámás budai lakás modern kialakítással.",
+            images: [
+                "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 23,
+            title: "Kertkapcsolatos lakás",
+            type: "lakás",
+            mode: "elado",
+            location: "Budapest XIV. kerület",
+            price: 79900000,
+            area: 70,
+            rooms: 3,
+            year: 2019,
+            description:
+                "Kertkapcsolatos, világos lakás.",
+            images: [
+                "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 24,
+            title: "Nagy családi villa",
+            type: "családi ház",
+            mode: "elado",
+            location: "Nagykovácsi",
+            price: 249000000,
+            area: 280,
+            rooms: 8,
+            year: 2014,
+            description:
+                "Prémium családi villa nagy kerttel és garázzsal.",
+            images: [
+                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 25,
+            title: "Kiadó garzonlakás",
+            type: "lakás",
+            mode: "kiado",
+            location: "Budapest IX. kerület",
+            price: 220000,
+            area: 34,
+            rooms: 1,
+            year: 2020,
+            description:
+                "Fiatalos, modern garzonlakás.",
+            images: [
+                "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 26,
+            title: "Garázs",
+            type: "garázs",
+            mode: "elado",
+            location: "Budapest XI. kerület",
+            price: 12900000,
+            area: 18,
+            rooms: 0,
+            year: 2020,
+            description:
+                "Zárt garázs új építésű társasházban.",
+            images: [
+                "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 27,
+            title: "Kiadó parkoló",
+            type: "parkoló",
+            mode: "kiado",
+            location: "Budapest XIII. kerület",
+            price: 35000,
+            area: 12,
+            rooms: 0,
+            year: 2021,
+            description:
+                "Biztonságos teremgarázsban található parkolóhely.",
+            images: [
+                "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 28,
+            title: "Külterületi telek",
+            type: "dűlő",
+            mode: "elado",
+            location: "Esztergom",
+            price: 32000000,
+            area: 2400,
+            rooms: 0,
+            year: 0,
+            description:
+                "Nagy terület csendes, természetközeli környezetben.",
+            images: [
+                "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 29,
+            title: "Kiadó sorházi ingatlan",
+            type: "sorház",
+            mode: "kiado",
+            location: "Dunakeszi",
+            price: 490000,
+            area: 115,
+            rooms: 4,
+            year: 2022,
+            description:
+                "Modern sorházi ingatlan családok számára.",
+            images: [
+                "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85"
+            ]
+        },
+
+        {
+            id: 30,
+            title: "Belvárosi prémium iroda",
+            type: "iroda",
+            mode: "elado",
+            location: "Budapest V. kerület",
+            price: 220000000,
+            area: 190,
+            rooms: 7,
+            year: 2019,
+            description:
+                "Prémium üzleti ingatlan reprezentatív környezetben.",
+            images: [
+                "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85"
+            ]
+        }
+
+    ];
+
+
+    /* =========================================================
+       ÁLLAPOT
+    ========================================================= */
+
+    let currentMode = "elado";
+
+    let favorites =
+        JSON.parse(localStorage.getItem("primehome_favorites")) || [];
+
+
+    /* =========================================================
+       FORMÁZÁS
+    ========================================================= */
+
+    function formatPrice(price) {
+
+        return new Intl.NumberFormat("hu-HU").format(price) + " Ft";
+
+    }
+
+
+    /* =========================================================
+       KÁRTYÁK
+    ========================================================= */
+
+    function renderProperties(list = properties) {
+
+        const grid =
+            document.getElementById("propertyGrid");
+
+        if (!list.length) {
+
+            grid.innerHTML = `
+                <div style="
+                    grid-column:1/-1;
+                    text-align:center;
+                    padding:50px;
+                    background:white;
+                    border-radius:16px;
+                ">
+                    <h3>Nem találtunk megfelelő ingatlant.</h3>
+                    <p style="color:#697386;margin-top:10px;">
+                        Próbálj más keresési feltételeket.
+                    </p>
+                </div>
+            `;
+
+            return;
+        }
+
+
+        grid.innerHTML = list.map(property => {
+
+            const favorite =
+                favorites.includes(property.id);
+
+            return `
+
+                <article class="property-card">
+
+                    <div class="property-image">
+
+                        <img
+                            src="${property.images[0]}"
+                            alt="${property.title}"
+                            loading="lazy">
+
+                        <span class="badge">
+                            ${property.mode === "elado"
+                                ? "ELADÓ"
+                                : "KIADÓ"}
+                        </span>
+
+                        <button
+                            class="favorite ${favorite ? "active" : ""}"
+                            onclick="toggleFavorite(${property.id})">
+
+                            ${favorite ? "♥" : "♡"}
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="property-info">
+
+                        <div class="property-type">
+                            ${property.type}
+                        </div>
+
+                        <h3 class="property-title">
+                            ${property.title}
+                        </h3>
+
+                        <div class="property-location">
+                            📍 ${property.location}
+                        </div>
+
+                        <div class="property-price">
+                            ${formatPrice(property.price)}
+                            ${property.mode === "kiado"
+                                ? "<small style='font-size:12px;color:#697386;'> / hó</small>"
+                                : ""}
+                        </div>
+
+                        <div class="property-details">
+
+                            <span>
+                                📐 ${property.area} m²
+                            </span>
+
+                            ${
+                                property.rooms
+                                ? `<span>🛏 ${property.rooms} szoba</span>`
+                                : ""
+                            }
+
+                            ${
+                                property.year
+                                ? `<span>🏗 ${property.year}</span>`
+                                : ""
+                            }
+
+                        </div>
+
+                        <button
+                            class="btn btn-outline"
+                            style="width:100%;margin-top:18px;"
+                            onclick="openProperty(${property.id})">
+
+                            Részletek megtekintése
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    /* =========================================================
+       KERESÉS
+    ========================================================= */
+
+    function changeMode(mode) {
+
+        currentMode = mode;
+
+        document
+            .querySelectorAll(".search-tab")
+            .forEach(button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.mode === mode
+                );
+
+            });
+
+    }
+
+
+    function searchProperties() {
+
+        const location =
+            document
+                .getElementById("searchLocation")
+                .value
+                .trim()
+                .toLowerCase();
+
+        const type =
+            document
+                .getElementById("searchType")
+                .value;
+
+        const minPrice =
+            Number(
+                document
+                    .getElementById("minPrice")
+                    .value
+            ) || 0;
+
+        const maxPrice =
+            Number(
+                document
+                    .getElementById("maxPrice")
+                    .value
+            ) || Infinity;
+
+
+        const results =
+            properties.filter(property => {
+
+                const modeMatch =
+                    property.mode === currentMode;
+
+                const locationMatch =
+                    !location ||
+                    property.location
+                        .toLowerCase()
+                        .includes(location);
+
+                const typeMatch =
+                    !type ||
+                    property.type === type;
+
+                const minMatch =
+                    property.price >= minPrice;
+
+                const maxMatch =
+                    property.price <= maxPrice;
+
+                return (
+                    modeMatch &&
+                    locationMatch &&
+                    typeMatch &&
+                    minMatch &&
+                    maxMatch
+                );
+
+            });
+
+
+        renderProperties(results);
+
+        document
+            .getElementById("ingatlanok")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+    /* =========================================================
+       URL-BEN TÁROLT KERESÉS
+    ========================================================= */
+
+    function saveSearchToUrl() {
+
+        const params =
+            new URLSearchParams();
+
+        params.set("mode", currentMode);
+
+        const location =
+            document.getElementById("searchLocation").value;
+
+        const type =
+            document.getElementById("searchType").value;
+
+        const min =
+            document.getElementById("minPrice").value;
+
+        const max =
+            document.getElementById("maxPrice").value;
+
+
+        if (location)
+            params.set("location", location);
+
+        if (type)
+            params.set("type", type);
+
+        if (min)
+            params.set("min", min);
+
+        if (max)
+            params.set("max", max);
+
+
+        history.pushState(
+            {},
+            "",
+            "?" + params.toString()
+        );
+
+    }
+
+
+    /* =========================================================
+       KEDVENCEK
+    ========================================================= */
+
+    function toggleFavorite(id) {
+
+        if (favorites.includes(id)) {
+
+            favorites =
+                favorites.filter(item => item !== id);
+
+            showToast("Eltávolítva a kedvencekből.");
+
+        } else {
+
+            favorites.push(id);
+
+            showToast("Hozzáadva a kedvencekhez.");
+
+        }
+
+
+        localStorage.setItem(
+            "primehome_favorites",
+            JSON.stringify(favorites)
+        );
+
+
+        renderProperties();
+
+    }
+
+
+    function showFavorites() {
+
+        const list =
+            properties.filter(property =>
+                favorites.includes(property.id)
+            );
+
+        renderProperties(list);
+
+        document
+            .getElementById("ingatlanok")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+        showToast(
+            list.length
+                ? `${list.length} kedvenc ingatlanod van.`
+                : "Még nincs mentett kedvenced."
+        );
+
+    }
+
+
+    /* =========================================================
+       INGATLAN MODAL
+    ========================================================= */
+
+    function openProperty(id) {
+
+        const property =
+            properties.find(item => item.id === id);
+
+        if (!property) return;
+
+
+        document.getElementById("modalType").textContent =
+            property.type;
+
+        document.getElementById("modalTitle").textContent =
+            property.title;
+
+        document.getElementById("modalLocation").textContent =
+            "📍 " + property.location;
+
+        document.getElementById("modalPrice").textContent =
+            formatPrice(property.price);
+
+        document.getElementById("modalDescription").textContent =
+            property.description;
+
+
+        document.getElementById("modalDetails").innerHTML = `
+
+            <span>📐 ${property.area} m²</span>
+
+            ${
+                property.rooms
+                ? `<span>🛏 ${property.rooms} szoba</span>`
+                : ""
+            }
+
+            ${
+                property.year
+                ? `<span>🏗 ${property.year}</span>`
+                : ""
+            }
+
+        `;
+
+
+        const mainImage =
+            document.getElementById("modalMainImage");
+
+        mainImage.src =
+            property.images[0];
+
+
+        const thumbs =
+            document.getElementById("galleryThumbs");
+
+
+        thumbs.innerHTML =
+            property.images.map((image, index) => `
+
+                <div
+                    class="gallery-thumb"
+                    onclick="changeGalleryImage('${image}')">
+
+                    <img
+                        src="${image}"
+                        alt="Galéria ${index + 1}">
+
+                </div>
+
+            `).join("");
+
+
+        document
+            .getElementById("propertyModal")
+            .classList.add("show");
+
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    function changeGalleryImage(image) {
+
+        document
+            .getElementById("modalMainImage")
+            .src = image;
+
+    }
+
+
+    function closeModal() {
+
+        document
+            .getElementById("propertyModal")
+            .classList.remove("show");
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    function closeModalOutside(event) {
+
+        if (
+            event.target ===
+            document.getElementById("propertyModal")
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+
+    function sendContact(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("contactName").value;
+
+        showToast(
+            `Köszönjük, ${name}! Az üzenetedet fogadtuk.`
+        );
+
+
+        event.target.reset();
+
+    }
+
+
+    function scrollToContact() {
+
+        document
+            .getElementById("kapcsolat")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+    /* =========================================================
+       TOAST
+    ========================================================= */
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById("toast");
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3000);
+
+    }
+
+
+    /* =========================================================
+       MOBIL MENÜ
+    ========================================================= */
+
+    function toggleMobileMenu() {
+
+        const nav =
+            document.querySelector("nav");
+
+        if (nav.style.display === "flex") {
+
+            nav.style.display = "";
+
+        } else {
+
+            nav.style.display = "flex";
+
+            nav.style.position = "absolute";
+            nav.style.top = "76px";
+            nav.style.left = "0";
+            nav.style.right = "0";
+            nav.style.background = "white";
+            nav.style.padding = "20px";
+            nav.style.flexDirection = "column";
+            nav.style.borderBottom =
+                "1px solid var(--border)";
+
+        }
+
+    }
+
+
+    /* =========================================================
+       URL-BŐL KERESÉS BETÖLTÉSE
+    ========================================================= */
+
+    function loadSearchFromUrl() {
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const mode =
+            params.get("mode");
+
+        const location =
+            params.get("location");
+
+        const type =
+            params.get("type");
+
+        const min =
+            params.get("min");
+
+        const max =
+            params.get("max");
+
+
+        if (mode === "elado" || mode === "kiado") {
+
+            changeMode(mode);
+
+        }
+
+
+        if (location)
+            document.getElementById("searchLocation").value =
+                location;
+
+        if (type)
+            document.getElementById("searchType").value =
+                type;
+
+        if (min)
+            document.getElementById("minPrice").value =
+                min;
+
+        if (max)
+            document.getElementById("maxPrice").value =
+                max;
+
+
+        if (
+            location ||
+            type ||
+            min ||
+            max
+        ) {
+
+            searchProperties();
+
+        }
+
+    }
+
+
+    /* =========================================================
+       INDÍTÁS
+    ========================================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            renderProperties();
+
+            loadSearchFromUrl();
+
+        }
+    );
+
+
+    /* =========================================================
+       KERESÉS URL-BE MENTÉSE
+    ========================================================= */
+
+    document
+        .querySelector(".search-box")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+        });
+
+
+    /*
+       Ha a kereső gombot megnyomjuk,
+       az URL-ben is tároljuk a keresést.
+    */
+
+    const originalSearchProperties =
+        searchProperties;
+
+
+    searchProperties = function() {
+
+        originalSearchProperties();
+
+        saveSearchToUrl();
+
+    };
+
+
+</script>
+
+</body>
+</html>
